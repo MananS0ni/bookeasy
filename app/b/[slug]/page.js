@@ -61,24 +61,22 @@ function Booking() {
 
   return (
     <div data-kind={biz.kind} className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,620px)]">
-      <header className="hero-glow grain relative overflow-hidden px-5 pt-8 pb-14 text-paper lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:px-14 lg:py-12">
-        <Link href="/" className="text-xs text-paper/50 hover:text-paper/80">BookEasy</Link>
+      <header className="relative bg-sand px-5 pt-7 pb-14 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:px-16 lg:py-12">
+        <Link href="/" className="text-xs text-ink/45 hover:text-ink/70">BookEasy</Link>
         <div className="rise mt-8 lg:mt-0">
-          <span className="grid h-12 w-12 place-items-center rounded-full border border-paper/25 font-serif text-lg lg:h-16 lg:w-16 lg:text-2xl">{biz.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>
-          <p className="mt-5 flex items-center gap-1.5 text-sm text-paper/65"><Icon name="pin" className="h-4 w-4" />{biz.kind === "salon" ? "Salon" : "Physiotherapy clinic"} · {biz.area}</p>
-          <h1 className="mt-1 font-serif text-[2.75rem] leading-[1.02] font-medium tracking-tight lg:text-[5.5rem]">{biz.name}</h1>
-          <p className="mt-3 max-w-md text-paper/75 lg:text-lg">{TAGLINE[biz.kind]}</p>
-          <ul className="mt-6 flex flex-wrap gap-2 text-xs lg:text-sm">
-            {[`${biz.services.length} services`, `${biz.staff.length} specialists`, `Pay at the ${kindName}`, "Confirmation on WhatsApp"].map((t) => (
-              <li key={t} className="rounded-full border border-paper/20 bg-paper/5 px-3 py-1.5 text-paper/85">{t}</li>
-            ))}
-          </ul>
+          <span className="grid h-12 w-12 place-items-center rounded-full border border-ink/30 font-serif text-lg italic lg:h-16 lg:w-16 lg:text-2xl">{biz.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>
+          <p className="mt-6 flex items-center gap-1.5 text-sm text-ink/55"><Icon name="pin" className="h-4 w-4" />{biz.kind === "salon" ? "Salon" : "Physiotherapy clinic"} · {biz.area}</p>
+          <h1 className="mt-2 font-serif text-[2.9rem] leading-none font-normal tracking-tight lg:text-[6rem]">{biz.name}</h1>
+          <p className="mt-4 max-w-md font-serif text-lg text-ink/70 italic lg:text-2xl">{TAGLINE[biz.kind]}</p>
+          <p className="mt-6 max-w-md border-t border-ink/15 pt-4 text-sm leading-relaxed text-ink/60">
+            {[`${biz.services.length} services`, `${biz.staff.length} specialists`, `Pay at the ${kindName}`, "Confirmation on WhatsApp"].join("  ·  ")}
+          </p>
         </div>
         <div className="mt-10 hidden lg:block">
-          <p className="text-sm text-paper/50">The team</p>
-          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+          <p className="font-serif text-ink/55 italic">The team</p>
+          <ul className="mt-3 flex flex-wrap gap-x-7 gap-y-3">
             {biz.staff.map((p) => (
-              <li key={p.id} className="flex items-center gap-2.5"><Avatar name={p.name} size="h-10 w-10 text-sm" /><span className="text-sm leading-tight">{p.name}<span className="block text-paper/50">{p.role}</span></span></li>
+              <li key={p.id} className="flex items-center gap-2.5"><Avatar name={p.name} size="h-10 w-10 text-sm" /><span className="text-sm leading-tight">{p.name}<span className="block text-ink/50">{p.role}</span></span></li>
             ))}
           </ul>
         </div>
@@ -104,47 +102,53 @@ function Booking() {
 
               {step === 0 && (
                 <Section title="Choose a service" key="s0">
+                  <div className="border-t border-ink/15">
                   {biz.services.map((s, i) => (
                     <Option key={s.id} i={i} onClick={() => go({ serviceId: s.id, staffId: undefined, start: undefined }, 1)} active={s.id === pick.serviceId}>
                       <span className="min-w-0 flex-1">
-                        <span className="block font-medium">{s.name}</span>
-                        <span className="mt-0.5 flex items-center gap-1 text-sm text-ink/50"><Icon name="clock" className="h-3.5 w-3.5" />{s.mins} min</span>
+                        <span className="flex items-baseline gap-2">
+                          <span className="font-serif text-lg leading-snug transition-colors group-hover:text-accent-deep">{s.name}</span>
+                          <span aria-hidden className="min-w-4 flex-1 -translate-y-1 border-b border-dotted border-ink/30" />
+                          <span className="num shrink-0 font-serif text-lg">{rupees(s.price)}</span>
+                        </span>
+                        <span className="block font-serif text-sm text-ink/50 italic">{s.mins} minutes</span>
                       </span>
-                      <span className="num shrink-0 font-serif text-lg">{rupees(s.price)}</span>
-                      <Icon name="right" className="h-4 w-4 shrink-0 text-ink/30 transition-transform group-hover:translate-x-0.5" />
                     </Option>
                   ))}
+                  </div>
                 </Section>
               )}
 
               {step === 1 && (
                 <Section title={`Who would you like for ${svc.name.toLowerCase()}?`} key="s1">
+                  <div className="border-t border-ink/15">
                   <Option i={0} onClick={() => go({ staffId: "any", start: undefined }, 2)} active={pick.staffId === "any"}>
                     <span className="flex -space-x-2.5">
-                      {biz.staff.filter((p) => p.serviceIds.includes(svc.id)).slice(0, 3).map((p) => <Avatar key={p.id} name={p.name} size="h-11 w-11 text-sm" className="ring-2 ring-card" />)}
+                      {biz.staff.filter((p) => p.serviceIds.includes(svc.id)).slice(0, 3).map((p) => <Avatar key={p.id} name={p.name} size="h-11 w-11 text-sm" className="ring-2 ring-paper" />)}
                     </span>
-                    <span className="min-w-0 flex-1"><span className="block font-medium">Anyone available</span><span className="block text-sm text-ink/50">Most open times</span></span>
+                    <span className="min-w-0 flex-1"><span className="block font-serif text-lg">Anyone available</span><span className="block font-serif text-sm text-ink/50 italic">Most open times</span></span>
                     <Icon name="right" className="h-4 w-4 shrink-0 text-ink/30" />
                   </Option>
                   {biz.staff.filter((p) => p.serviceIds.includes(svc.id)).map((p, i) => (
                     <Option key={p.id} i={i + 1} onClick={() => go({ staffId: p.id, start: undefined }, 2)} active={pick.staffId === p.id}>
                       <Avatar name={p.name} size="h-11 w-11 text-sm" />
-                      <span className="min-w-0 flex-1"><span className="block font-medium">{p.name}</span><span className="block text-sm text-ink/50">{p.role}</span></span>
+                      <span className="min-w-0 flex-1"><span className="block font-serif text-lg">{p.name}</span><span className="block font-serif text-sm text-ink/50 italic">{p.role}</span></span>
                       <Icon name="right" className="h-4 w-4 shrink-0 text-ink/30" />
                     </Option>
                   ))}
+                  </div>
                 </Section>
               )}
 
               {step === 2 && (
                 <Section title="Pick a day and time" key="s2">
-                  <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:px-0 lg:[mask-image:linear-gradient(90deg,#000_88%,transparent)]">
+                  <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0">
                     {Array.from({ length: DAYS }, (_, i) => addDays(today(), i)).map((d, i) => {
                       const [wd, dd, mm] = niceDate(d).replace(",", "").split(" ");
                       const on = d === pick.date;
                       return (
                         <button key={d} onClick={() => setPick((p) => ({ ...p, date: d, start: undefined }))} aria-pressed={on}
-                          className={`w-[60px] shrink-0 rounded-2xl border py-2.5 text-center transition-[background-color,border-color,color,transform] duration-200 active:scale-95 ${on ? "border-ink bg-ink text-paper shadow-[0_10px_20px_-12px_rgba(28,25,21,0.6)]" : "border-line bg-card hover:border-ink/30"}`}>
+                          className={`w-[60px] shrink-0 rounded-xl border py-2.5 lg:w-auto text-center transition-[background-color,border-color,color,transform] duration-200 active:scale-95 ${on ? "border-ink bg-ink text-paper" : "border-line bg-card hover:border-ink/30"}`}>
                           <span className={`block text-[11px] ${on ? "text-paper/70" : "text-ink/50"}`}>{i === 0 ? "Today" : wd}</span>
                           <span className="num block font-serif text-xl leading-tight">{dd}</span>
                           <span className={`block text-[11px] ${on ? "text-accent-soft" : "text-ink/50"}`}>{mm}</span>
@@ -155,8 +159,8 @@ function Booking() {
                   {error && <p className="flex items-start gap-2 rounded-2xl bg-rose-soft p-3 text-sm text-rose" role="alert"><Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />{error}</p>}
                   {!slots ? (
                     <div className="space-y-3 pt-2" aria-label="Checking free times">
-                      <span className="shimmer block h-3 w-20 rounded-full" />
-                      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">{Array.from({ length: 8 }, (_, i) => <span key={i} className="shimmer h-11 rounded-full" />)}</div>
+                      <span className="shimmer block h-4 w-24 rounded" />
+                      <div className="grid grid-cols-4 gap-px overflow-hidden rounded-xl border border-line bg-line">{Array.from({ length: 8 }, (_, i) => <span key={i} className="h-12 bg-card"><span className="shimmer m-3 block h-5 rounded" /></span>)}</div>
                     </div>
                   ) : !slots.length ? (
                     <div className={`${card} fade-in p-7 text-center`}>
@@ -169,15 +173,18 @@ function Booking() {
                     const part = slots.filter(([m]) => m >= a && m < b);
                     return part.length > 0 && (
                       <div key={label} className="fade-in pt-1">
-                        <p className="mb-2 flex items-baseline justify-between text-sm"><span className="font-medium">{label}</span><span className="text-ink/45">{part.length} free</span></p>
-                        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                        <p className="mb-2 flex items-baseline justify-between"><span className="font-serif text-lg italic">{label}</span><span className="text-xs text-ink/45">{part.length} free</span></p>
+                        <div className="grid grid-cols-4 gap-px overflow-hidden rounded-xl border border-line bg-line">
                           {part.map(([m, staffId]) => {
                             const on = pick.start === m;
                             return (
                               <button key={m} onClick={() => pickSlot(m, staffId)} aria-pressed={on}
-                                className={`num rounded-full border py-2.5 text-sm transition-[background-color,border-color,color,transform] duration-200 active:scale-95 ${on ? "pop border-accent bg-accent font-medium text-white" : "border-line bg-card hover:border-accent hover:text-accent"}`}>{hhmm(m)}</button>
+                                className={`num py-3 text-sm transition-colors duration-200 ${on ? "bg-accent font-medium text-white" : "bg-card hover:bg-accent-soft hover:text-accent-deep"}`}>
+                                <span className={`inline-block ${on ? "pop" : ""}`}>{hhmm(m)}</span>
+                              </button>
                             );
                           })}
+                          {Array.from({ length: (4 - (part.length % 4)) % 4 }, (_, i) => <span key={i} className="bg-card" />)}
                         </div>
                       </div>
                     );
@@ -210,9 +217,9 @@ function Booking() {
       </main>
 
       {!done && svc && (step === 1 || step === 2) && (
-        <div className="rise fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+        <div className="rise fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
           <div className="mx-auto flex max-w-md items-center justify-between gap-3 text-sm">
-            <span className="min-w-0"><span className="block truncate font-medium">{svc.name}</span><span className="text-ink/50">{svc.mins} min{pick.staffId && pick.staffId !== "any" ? ` · ${staffName(pick.staffId)}` : ""}</span></span>
+            <span className="min-w-0"><span className="block truncate font-serif text-base">{svc.name}</span><span className="text-ink/50">{svc.mins} min{pick.staffId && pick.staffId !== "any" ? ` · ${staffName(pick.staffId)}` : ""}</span></span>
             <span className="num shrink-0 font-serif text-xl">{rupees(svc.price)}</span>
           </div>
         </div>
@@ -228,7 +235,8 @@ function Section({ title, children }) {
 function Option({ children, active, onClick, i = 0 }) {
   return (
     <button onClick={onClick} style={{ "--i": i }}
-      className={`rise group flex w-full items-center gap-4 rounded-2xl border bg-card px-4 py-4 text-left transition-[border-color,box-shadow,transform] duration-200 hover:border-ink/25 hover:shadow-[0_8px_24px_-16px_rgba(28,25,21,0.35)] active:scale-[0.99] ${active ? "border-accent ring-4 ring-accent/10" : "border-line"}`}>
+      className={`rise group relative flex w-full items-center gap-4 border-b border-line py-4 pr-1 pl-4 text-left transition-colors duration-200 hover:bg-card ${active ? "bg-card" : ""}`}>
+      <span aria-hidden className={`absolute inset-y-3 left-0 w-0.5 rounded-full bg-accent transition-opacity ${active ? "opacity-100" : "opacity-0 group-hover:opacity-40"}`} />
       {children}
     </button>
   );
@@ -236,10 +244,10 @@ function Option({ children, active, onClick, i = 0 }) {
 
 function Ticket({ svc, date, start, staff, foot, refCode }) {
   return (
-    <div className="rise grain overflow-hidden rounded-3xl bg-ink text-paper">
+    <div className="rise grain overflow-hidden rounded-2xl bg-ink text-paper">
       <div className="p-5">
         <div className="flex items-start justify-between gap-3">
-          <p className="font-serif text-2xl leading-tight">{svc.name}</p>
+          <p className="font-serif text-2xl leading-tight italic">{svc.name}</p>
           {refCode && <span className="num shrink-0 rounded-full border border-paper/20 px-2.5 py-1 text-xs text-paper/70">Ref {refCode}</span>}
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-4 text-sm">
@@ -263,28 +271,28 @@ function Confirmed({ biz, done }) {
   return (
     <section className="space-y-6">
       <div className="text-center">
-        <svg viewBox="0 0 56 56" className="ring-in mx-auto h-16 w-16" aria-hidden>
-          <circle cx="28" cy="28" r="28" className="fill-accent" />
-          <path d="m18 29 7 7 13-15" className="draw" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 64 64" className="mx-auto h-20 w-20 text-accent" aria-hidden>
+          <circle cx="32" cy="32" r="28" className="draw-ring" stroke="currentColor" strokeWidth="1.5" fill="none" transform="rotate(-90 32 32)" />
+          <path d="m21 33 7.5 7.5L44 25" className="draw" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <h2 className="rise mt-4 font-serif text-3xl font-medium tracking-tight" style={{ "--i": 3 }}>You&apos;re booked, {b.name.split(" ")[0]}.</h2>
-        <p className="rise mt-1 text-ink/60" style={{ "--i": 4 }}>See you at {biz.name} on {niceDate(b.date)}.</p>
+        <h2 className="rise mt-5 font-serif text-4xl font-normal tracking-tight" style={{ "--i": 30 }}>You&apos;re booked, <span className="italic">{b.name.split(" ")[0]}</span>.</h2>
+        <p className="rise mt-2 text-ink/60" style={{ "--i": 34 }}>We look forward to seeing you at {biz.name} on {niceDate(b.date)}.</p>
       </div>
-      <div style={{ "--i": 6 }} className="rise">
+      <div style={{ "--i": 40 }} className="rise">
         <Ticket svc={svc} date={b.date} start={b.start} staff={biz.staff.find((p) => p.id === b.staffId)?.name} refCode={b.id.toUpperCase()}
           foot={<><span className="flex items-center gap-1.5"><Icon name="pin" className="h-3.5 w-3.5" />{biz.area}</span><span>Pay at the {biz.kind}</span></>} />
       </div>
-      <div className="rise" style={{ "--i": 9 }}>
+      <div className="rise" style={{ "--i": 48 }}>
         <p className="mb-2 text-sm text-ink/55">The WhatsApp confirmation you&apos;ll receive</p>
-        <div className="rounded-3xl bg-[#e9e1d5] p-3.5">
-          <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-card px-3.5 py-2.5 text-sm leading-relaxed shadow-sm">
+        <div className="rounded-2xl bg-sand p-3.5">
+          <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-card px-3.5 py-2.5 text-sm leading-relaxed">
             {done.message}
             <span className="mt-1 block text-right text-[10px] text-ink/45">{biz.name} · ✓✓</span>
           </div>
         </div>
       </div>
-      <a href={waLink(done.message)} target="_blank" rel="noreferrer" className="flex w-full items-center justify-center gap-2 rounded-full bg-wa px-5 py-4 font-medium text-white transition-[background-color,transform] hover:bg-[#186440] active:scale-[0.98]"><Icon name="wa" />Open in WhatsApp</a>
-      <p className="text-center text-xs text-ink/45">Demo: in a live setup the {biz.kind} sends this to you automatically.</p>
+      <a href={waLink(done.message)} target="_blank" rel="noreferrer" style={{ "--i": 54 }} className="rise flex w-full items-center justify-center gap-2 rounded-full bg-wa px-5 py-4 font-medium text-white transition-[background-color,transform] hover:bg-[#186440] active:scale-[0.98]"><Icon name="wa" />Open in WhatsApp</a>
+      <p className="rise text-center text-xs text-ink/45" style={{ "--i": 56 }}>Demo: in a live setup the {biz.kind} sends this to you automatically.</p>
       <button onClick={() => location.reload()} className="w-full text-sm text-ink/60 underline underline-offset-2 hover:text-ink">Book another appointment</button>
     </section>
   );

@@ -47,23 +47,23 @@ export default function Calendar() {
       )}
 
       {view === "day" ? <Day biz={biz} date={date} live={live} sel={sel} setSel={setSel} /> : (
-        <div className="mt-5 grid gap-3 md:grid-cols-7">
+        <div className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-7">
           {Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((d, i) => {
             const list = live.filter((b) => b.date === d).sort((a, b) => a.start - b.start);
             const closed = biz.holidays.find((h) => h.date === d && !h.staffId) || (!biz.staff.some((p) => p.hours[weekday(d)]) && { note: "Closed" });
             const isToday = d === today();
             const [wd, dd] = niceDate(d).replace(",", "").split(" ");
             return (
-              <div key={d} style={{ "--i": i }} className={`${card} rise min-w-0 overflow-hidden ${isToday ? "border-accent/50" : ""}`}>
-                <button onClick={() => { setDate(d); setView("day"); }} className={`flex w-full items-baseline justify-between px-3 pt-3 pb-2 text-left transition-colors hover:bg-paper ${isToday ? "text-accent" : ""}`}>
-                  <span><span className="text-xs text-ink/50">{wd}</span> <span className="num font-serif text-2xl">{dd}</span></span>
+              <div key={d} style={{ "--i": i }} className={`rise min-w-0 md:min-h-[32rem] ${isToday ? "bg-accent-soft/40" : "bg-card"}`}>
+                <button onClick={() => { setDate(d); setView("day"); }} className={`flex w-full items-baseline justify-between border-b border-line px-3 pt-3 pb-2 text-left transition-colors hover:bg-paper ${isToday ? "text-accent" : ""}`}>
+                  <span><span className="font-serif text-sm text-ink/55 italic">{wd}</span> <span className="num font-serif text-3xl">{dd}</span></span>
                   <span className="num text-xs text-ink/45">{list.length || ""}</span>
                 </button>
-                {closed && <p className="mx-2 mb-2 rounded-xl bg-[repeating-linear-gradient(135deg,#f1ebe2_0_6px,#f8f4ee_6px_12px)] px-2 py-1.5 text-xs text-ink/60">{closed.note}</p>}
-                <ul className="space-y-1 px-2 pb-2">
+                {closed && <p className="mx-2 mt-2 rounded-md bg-[repeating-linear-gradient(135deg,#f1ebe2_0_6px,#f8f4ee_6px_12px)] px-2 py-1.5 text-xs text-ink/60">{closed.note}</p>}
+                <ul className="space-y-1 p-2">
                   {list.map((b) => (
                     <li key={b.id}>
-                      <button onClick={() => setSel(b.id)} className={`w-full truncate rounded-lg border-l-[3px] px-2 py-1 text-left text-xs transition-shadow hover:shadow-sm ${BLOCK[b.status]} ${sel === b.id ? "ring-2 ring-ink/70" : ""}`}>
+                      <button onClick={() => setSel(b.id)} className={`w-full truncate rounded-md border-l-2 px-2 py-1 text-left text-xs transition-colors hover:brightness-[0.97] ${BLOCK[b.status]} ${sel === b.id ? "ring-2 ring-ink/70" : ""}`}>
                         <span className="num block font-medium">{hhmm(b.start)}</span>
                         <span className="block truncate opacity-80">{b.name.split(" ")[0]} · {biz.staff.find((p) => p.id === b.staffId)?.name.replace(/^Dr\.\s*/, "").split(" ")[0]}</span>
                       </button>
@@ -95,7 +95,7 @@ function Day({ biz, date, live, sel, setSel }) {
       <div className="relative flex min-w-[680px]">
         <div className="w-16 shrink-0 border-r border-line pt-16">
           <div className="relative" style={{ height: (close - open) * PX }}>
-            {marks.map((m) => <span key={m} className="num absolute right-2 -translate-y-2 text-xs text-ink/45" style={{ top: (m - open) * PX }}>{hhmm(m).replace(":00", "")}</span>)}
+            {marks.map((m) => <span key={m} className="num absolute right-2 -translate-y-2 font-serif text-sm text-ink/50 italic" style={{ top: (m - open) * PX }}>{hhmm(m).replace(":00", "")}</span>)}
           </div>
         </div>
         {biz.staff.map((p) => {
@@ -108,7 +108,8 @@ function Day({ biz, date, live, sel, setSel }) {
                 <span className="min-w-0 text-sm leading-tight"><span className="block truncate font-medium">{p.name}</span><span className={`block truncate text-xs ${off ? "text-rose" : "text-ink/50"}`}>{off || p.role}</span></span>
               </div>
               <div className="relative" style={{ height: (close - open) * PX }}>
-                {marks.map((m) => <div key={m} className="absolute inset-x-0 border-t border-line/70" style={{ top: (m - open) * PX }} />)}
+                {marks.map((m) => <div key={m} className="absolute inset-x-0 border-t border-line" style={{ top: (m - open) * PX }} />)}
+                {marks.slice(0, -1).map((m) => <div key={`h${m}`} className="absolute inset-x-0 border-t border-dotted border-line" style={{ top: (m + 30 - open) * PX }} />)}
                 {off ? <div className="absolute inset-0 bg-[repeating-linear-gradient(135deg,#f1ebe2_0_8px,#fbf8f3_8px_16px)]" /> : (
                   <>
                     {h[0] > open && <div className="absolute inset-x-0 top-0 bg-paper" style={{ height: (h[0] - open) * PX }} />}
@@ -117,11 +118,11 @@ function Day({ biz, date, live, sel, setSel }) {
                 )}
                 {live.filter((b) => b.date === date && b.staffId === p.id).map((b) => (
                   <button key={b.id} onClick={() => setSel(b.id)}
-                    className={`absolute inset-x-1 flex flex-col justify-start overflow-hidden rounded-lg border-l-[3px] px-2 ${b.end - b.start < 30 ? "py-px" : "py-1"} text-left text-xs transition-[box-shadow,transform] hover:z-10 hover:shadow-md ${BLOCK[b.status]} ${sel === b.id ? "z-10 ring-2 ring-ink/70" : ""}`}
+                    className={`absolute inset-x-1 flex flex-col justify-start overflow-hidden rounded-md border-l-2 px-2 ${b.end - b.start < 30 ? "py-px" : "py-1"} text-left text-xs transition-[filter] hover:z-10 hover:brightness-[0.97] ${BLOCK[b.status]} ${sel === b.id ? "z-10 ring-2 ring-ink/70" : ""}`}
                     style={{ top: (b.start - open) * PX + 1, height: (b.end - b.start) * PX - 2 }}>
                     {b.end - b.start < 30 ? <span className="block truncate text-[10px] leading-3"><b className="font-medium">{b.name}</b> · {hhmm(b.start)}</span> : (
                       <>
-                        <span className="block truncate font-medium">{b.name}</span>
+                        <span className="block truncate font-serif text-[13px]">{b.name}</span>
                         <span className="block truncate opacity-80">{hhmm(b.start)} · {biz.services.find((s) => s.id === b.serviceId)?.name}</span>
                       </>
                     )}

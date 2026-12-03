@@ -2,7 +2,7 @@ import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 
 const sans = DM_Sans({ variable: "--font-sans-face", subsets: ["latin"] });
-const serif = Fraunces({ variable: "--font-serif-face", subsets: ["latin"] });
+const serif = Fraunces({ variable: "--font-serif-face", subsets: ["latin"], style: ["normal", "italic"] });
 
 export const metadata = {
   title: "BookEasy: online booking for salons and clinics",

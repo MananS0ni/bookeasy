@@ -77,7 +77,7 @@ export default function Today() {
         </section>
 
         <aside className="space-y-6">
-          <section className="rise grain hero-glow overflow-hidden rounded-3xl p-5 text-paper" style={{ "--i": 5 }}>
+          <section className="rise grain hero-glow overflow-hidden rounded-2xl p-5 text-paper" style={{ "--i": 5 }}>
             <p className="text-sm text-paper/60">{next || !upcoming ? "Up next" : "Done for today · next booking"}</p>
             {upcoming ? (
               <>

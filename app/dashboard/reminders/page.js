@@ -34,7 +34,7 @@ export default function Reminders() {
             <textarea aria-label={`${label} message`} value={r[tpl]} onChange={(e) => set(tpl, e.target.value)} rows={3} maxLength={400} className={`${input} mt-4 text-sm leading-relaxed`} />
             {sample && (
               <div className={`mt-3 rounded-2xl bg-[#e9e1d5] p-3 transition-opacity ${r[on] ? "" : "opacity-40"}`}>
-                <p className="max-w-[92%] rounded-2xl rounded-tl-sm bg-card px-3 py-2 text-sm leading-relaxed shadow-sm">{fill(r[tpl], biz, sample)}</p>
+                <p className="max-w-[92%] rounded-2xl rounded-tl-sm bg-card px-3 py-2 text-sm leading-relaxed">{fill(r[tpl], biz, sample)}</p>
               </div>
             )}
           </section>

@@ -63,8 +63,8 @@ function Shell({ children }) {
             {biz ? children : (
               <div className="space-y-4 py-4" aria-label="Loading">
                 <span className="shimmer block h-9 w-64 rounded-xl" />
-                <span className="shimmer block h-24 rounded-3xl" />
-                <span className="shimmer block h-72 rounded-3xl" />
+                <span className="shimmer block h-24 rounded-2xl" />
+                <span className="shimmer block h-72 rounded-2xl" />
               </div>
             )}
           </div>

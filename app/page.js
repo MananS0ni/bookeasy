@@ -18,7 +18,7 @@ const features = [
 
 function PhoneMock() {
   return (
-    <div className="w-64 shrink-0 overflow-hidden rounded-[2.5rem] border-[9px] border-ink bg-paper text-left shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">
+    <div className="w-64 shrink-0 overflow-hidden rounded-[2.5rem] border-[9px] border-ink bg-paper text-left">
       <div className="hero-glow px-4 pt-5 pb-7 text-paper">
         <p className="text-[10px] text-paper/60">Salon · Satellite Road</p>
         <p className="font-serif text-2xl">Glow Salon</p>
@@ -51,7 +51,7 @@ function DiaryMock() {
     ["Kavya", [[0, 1, "Megha · Manicure", "s"], [2, 3, "Sneha · Pedicure", "a"]]],
   ];
   return (
-    <div className="hidden w-full max-w-lg rounded-3xl border border-paper/10 bg-card p-4 text-left text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] sm:block">
+    <div className="hidden w-full max-w-lg rounded-3xl border border-paper/10 bg-card p-4 text-left text-ink sm:block">
       <p className="font-serif text-lg">Today</p>
       <div className="mt-3 grid grid-cols-3 gap-2">
         {cols.map(([name, items]) => (
@@ -73,7 +73,7 @@ export default function Home() {
   return (
     <>
       <div className="hero-glow grain text-paper">
-        <header className="sticky top-3 z-10 mx-auto flex w-[calc(100%-2rem)] max-w-5xl translate-y-3 items-center justify-between rounded-full border border-paper/10 bg-ink/70 px-4 py-2 backdrop-blur">
+        <header className="sticky top-3 z-10 mx-auto flex w-[calc(100%-2rem)] max-w-5xl translate-y-3 items-center justify-between rounded-full border border-paper/10 bg-ink-2 px-4 py-2">
           <Logo light />
           <nav className="flex items-center gap-5 text-sm">
             <a href="#how" className="hidden text-paper/60 hover:text-paper sm:inline">How it works</a>

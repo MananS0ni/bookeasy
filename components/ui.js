@@ -10,7 +10,7 @@ export function Logo({ light = false }) {
       <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden>
         <rect width="32" height="32" rx="10" fill={light ? "#f6f1e9" : "#1c1915"} />
         <path d="M10 9.5h7.2a4 4 0 0 1 0 8H10zM10 17.5h8.4a3.6 3.6 0 0 1 0 7.2H10z" fill="none" stroke={light ? "#1c1915" : "#f6f1e9"} strokeWidth="2" strokeLinejoin="round" />
-        <circle cx="23.5" cy="9.5" r="2.4" fill="#b9532c" />
+        <circle cx="23.5" cy="9.5" r="2.4" fill="#b5562f" />
       </svg>
       BookEasy
     </Link>
@@ -77,7 +77,7 @@ export function Switch({ checked, onChange, label }) {
       {checked ? "On" : "Off"}
       <input type="checkbox" role="switch" aria-label={label} checked={checked} onChange={onChange} className="peer sr-only" />
       <span className="h-6 w-11 rounded-full bg-line transition-colors peer-checked:bg-accent peer-focus-visible:ring-4 peer-focus-visible:ring-accent/20" />
-      <span className="absolute right-[22px] h-5 w-5 rounded-full bg-card shadow transition-transform peer-checked:translate-x-5" />
+      <span className="absolute right-[22px] h-5 w-5 rounded-full bg-card ring-1 ring-ink/10 transition-transform peer-checked:translate-x-5" />
     </label>
   );
 }
@@ -98,4 +98,4 @@ export const btn = "inline-flex items-center justify-center gap-2 rounded-full p
 export const primary = `${btn} bg-ink text-paper hover:bg-ink-2`;
 export const ghost = `${btn} border border-line bg-card hover:border-ink/30`;
 export const input = "w-full rounded-xl border border-line bg-card px-4 py-3 outline-none transition-[border-color,box-shadow] placeholder:text-ink/35 focus:border-accent focus:ring-4 focus:ring-accent/15";
-export const card = "rounded-3xl border border-line bg-card shadow-[0_1px_0_rgba(28,25,21,0.03),0_8px_24px_-16px_rgba(28,25,21,0.18)]";
+export const card = "rounded-2xl border border-line bg-card";

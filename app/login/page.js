@@ -37,8 +37,8 @@ export default function Login() {
         </form>
         <p className="my-6 flex items-center gap-3 text-sm text-ink/45"><span className="h-px flex-1 bg-line" />or one click<span className="h-px flex-1 bg-line" /></p>
         <div className="rise space-y-3" style={{ "--i": 4 }}>
-          <DemoButton className="w-full !bg-[#b9532c] hover:!bg-[#8f3d1f]">Glow Salon demo</DemoButton>
-          <DemoButton slug="careplus-physio" className="w-full !bg-[#2c6e67] hover:!bg-[#1d4f4a]">CarePlus Physio demo</DemoButton>
+          <DemoButton className="w-full !bg-[#b5562f] hover:!bg-[#8a3f20]">Glow Salon demo</DemoButton>
+          <DemoButton slug="careplus-physio" className="w-full !bg-ink-2 hover:!bg-ink">CarePlus Physio demo</DemoButton>
         </div>
       </main>
     </div>
