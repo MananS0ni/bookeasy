@@ -1,24 +1,73 @@
 @import "tailwindcss";
 
+/* Espresso + henna appointment book. Salon = henna, clinic = deep teal (set by data-kind). */
+:root {
+  --accent: #b9532c;
+  --accent-soft: #f6e3d7;
+  --accent-deep: #8f3d1f;
+}
+[data-kind="clinic"] {
+  --accent: #2c6e67;
+  --accent-soft: #dcebe7;
+  --accent-deep: #1d4f4a;
+}
+
 @theme inline {
-  --color-sage: #3f6b5c;
-  --color-sage-dark: #2f5246;
-  --color-sage-soft: #e7efe9;
-  --color-cream: #faf7f2;
-  --color-rose: #d98c7a;
-  --color-rose-soft: #f7e6e1;
-  --color-ink: #1f2a26;
-  --color-line: #e6e0d6;
+  --color-ink: #1c1915;
+  --color-ink-2: #2b2621;
+  --color-paper: #f6f1e9;
+  --color-cream: #f6f1e9;
+  --color-card: #fffdf9;
+  --color-line: #e7ddcf;
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
+  --color-sage: #3d6a55;
+  --color-sage-dark: #2b4d3e;
+  --color-sage-soft: #e2ece5;
+  --color-rose: #b0442f;
+  --color-rose-soft: #f6e0d9;
+  --color-wa: #1f7a4d;
   --font-sans: var(--font-sans-face);
   --font-serif: var(--font-serif-face);
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-paper);
   color: var(--color-ink);
 }
 
 .num { font-variant-numeric: tabular-nums; }
+.hero-glow {
+  background:
+    radial-gradient(120% 80% at 85% 110%, color-mix(in oklab, var(--accent) 85%, #f0a46b) 0%, transparent 60%),
+    radial-gradient(90% 60% at 0% 0%, #3a2f26 0%, transparent 70%),
+    var(--color-ink);
+}
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Motion: small and quick. */
 .fade-in { animation: fade 0.25s ease-out; }
+.rise { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+.pop { animation: pop 0.32s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.draw { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 0.5s 0.25s ease-out forwards; }
+.ring-in { animation: ringin 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.shimmer { background: linear-gradient(90deg, #efe7da 0%, #f8f3eb 50%, #efe7da 100%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+.now-dot { animation: breathe 2.4s ease-in-out infinite; }
 @keyframes fade { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pop { 0% { transform: scale(0.9); } 100% { transform: scale(1); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes ringin { from { transform: scale(0.4); opacity: 0; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes breathe { 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--accent) 20%, transparent); } }
+@media (prefers-reduced-motion: reduce) {
+  .fade-in, .rise, .pop, .ring-in, .shimmer, .now-dot { animation: none; }
+  .draw { animation: none; stroke-dashoffset: 0; }
+}
+
+.no-scrollbar { scrollbar-width: none; }

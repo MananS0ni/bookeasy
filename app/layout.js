@@ -9,7 +9,7 @@ export const metadata = {
   description: "Your own booking page. Customers pick a service, a person and a free slot; you get a clean diary and ready WhatsApp reminders.",
 };
 
-export const viewport = { themeColor: "#3f6b5c" };
+export const viewport = { themeColor: "#1c1915" };
 
 export default function RootLayout({ children }) {
   return (
